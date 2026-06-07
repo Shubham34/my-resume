@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Kumar Choudhary - Web Lead Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1f2937;
+            --accent-blue: #2563eb;
+            --accent-cyan: #06b6d4;
+            --accent-teal: #0891b2;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .header-content {
+            position: relative;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 20% 60% 70% 30% / 20% 20% 60% 80%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-blue);
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent-cyan);
+            top: 50px;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-teal);
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-blue);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            width: 0;
+            animation: expandWidth 0.8s ease-out forwards;
+        }
+
+        @keyframes expandWidth {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            animation: fadeInUp 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15),
+                        0 0 1px rgba(37, 99, 235, 0.3);
+            border-color: var(--accent-blue);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            gap: 20px;
+        }
+
+        .job-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .company-name {
+            font-size: 1rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        .job-duration {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .job-description {
+            margin-bottom: 15px;
+        }
+
+        .job-description ul {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        .job-description li {
+            margin-left: 0;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 12px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .job-description li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .job-description li::before {
+            left: 5px;
+            color: var(--accent-blue);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .tech-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: white;
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.1);
+            border-color: var(--accent-cyan);
+        }
+
+        .skill-category h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .skill-category p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Education & Certification */
+        .edu-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .edu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(6, 182, 212, 0.1);
+        }
+
+        .edu-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .edu-subtitle {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Achievements */
+        .achievement-list {
+            list-style: none;
+        }
+
+        .achievement-list li {
+            padding-left: 35px;
+            position: relative;
+            margin-bottom: 18px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .achievement-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-list li:hover::before {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                gap: 15px;
+            }
+
+            header {
+                margin-bottom: 50px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .floating-shape {
+                display: none;
+            }
+
+            .card, .skill-category, .edu-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <h1>Shubham Kumar Choudhary</h1>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"></div>
+                        <span>+91 9717934787</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"></div>
+                        <a href="mailto:shubham.web720@gmail.com">shubham.web720@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"></div>
+                        <a href="https://linkedin.com/in/samslrgallery" target="_blank">LinkedIn Profile</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Skills Section -->
+        <section class="fade-in-section">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>🔤 Languages</h3>
+                    <p>Java, JavaScript (ES6+), TypeScript, SQL</p>
+                </div>
+                <div class="skill-category">
+                    <h3>⚙️ Frontend</h3>
+                    <p>ReactJS, NextJS, Redux, CSS, HTML, GraphQL Client</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🔗 Backend</h3>
+                    <p>NodeJS, Java, Spring, Rest APIs, GraphQL</p>
+                </div>
+                <div class="skill-category">
+                    <h3>☁️ Cloud & DevOps</h3>
+                    <p>AWS, EC2, DynamoDB, S3, SQS, Lambda, Kubernetes, Docker</p>
+                </div>
+                <div class="skill-category">
+                    <h3>📊 Data & Tools</h3>
+                    <p>Elasticsearch, Spark, Hive, Presto, Kafka, Datadog, Kibana</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🧪 Testing & Quality</h3>
+                    <p>Jest, Mocha, Cypress, ESLint, Unit & Integration Testing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="fade-in-section">
+            <h2 class="section-title">Work Experience</h2>
+
+            <div class="card">
+                <div class="job-header">
+                    <div>
+                        <div class="company-name">Canterr Inc (Internal Transfer) - Foray Software Pvt Ltd</div>
+                        <div class="job-title">Senior Software Engineer</div>
+                        <div class="job-subtitle">Bangalore</div>
+                    </div>
+                    <span class="job-duration">May 2023 - Present</span>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Development, maintenance and enhancement of web applications built on React JS, Next JS, GraphQL Client, ensuring adherence to modern development practices</li>
+                        <li>Implementing advanced analytics solutions using Kibana and Datadog to monitor application performance and user engagement</li>
+                        <li>Conducting technical interviews for L3, L4, and L5 positions to identify and onboard top talent</li>
+                        <li>Collaborating with cross-functional teams to gather requirements and translate them into technical specifications</li>
+                    </ul>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">ReactJS</span>
+                    <span class="tech-tag">NextJS</span>
+                    <span class="tech-tag">NodeJS</span>
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">Datadog</span>
+                    <span class="tech-tag">GraphQL</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="job-header">
+                    <div>
+                        <div class="company-name">Veative Labs Pvt. Ltd.</div>
+                        <div class="job-title">Software Development Engineer II</div>
+                        <div class="job-subtitle">Noida</div>
+                    </div>
+                    <span class="job-duration">Aug 2022 - Apr 2023</span>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Led the development of cross-platform mobile applications using React Native with high-performance solutions</li>
+                        <li>Built and enhanced scalable web applications with React JS and Next JS ensuring seamless integration</li>
+                        <li>Conducted technical interviews for L2 and L3 developer roles, contributing to team expansion</li>
+                    </ul>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-tag">ReactJS</span>
+                    <span class="tech-tag">React Native</span>
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">DynamoDB</span>
+                    <span class="tech-tag">Lambda</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="job-header">
+                    <div>
+                        <div class="company-name">Camboticket (Sea Ventures Pvt Ltd)</div>
+                        <div class="job-title">Web Developer</div>
+                        <div class="job-subtitle">Gurugram</div>
+                    </div>
+                    <span class="job-duration">Jun 2019 - Aug 2022</span>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Developed and maintained scalable web and mobile applications across diverse tech stacks</li>
+                        <li>Utilized AWS services and managed multiple AWS accounts for deployment and infrastructure</li>
+                        <li>Collaborated with Co-Founders and CMO to align product development with business goals</li>
+                    </ul>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-tag">ReactJS</span>
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">React Native</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="job-header">
+                    <div>
+                        <div class="company-name">Lamamia Pvt Ltd</div>
+                        <div class="job-title">Software Developer</div>
+                        <div class="job-subtitle">Gurugram</div>
+                    </div>
+                    <span class="job-duration">Mar 2018 - May 2019</span>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Developed and maintained web and mobile applications utilizing diverse technology stacks</li>
+                        <li>Designed and implemented RESTful APIs for seamless frontend-backend communication</li>
+                        <li>Collaborated with founders to align technical solutions with business strategies</li>
+                    </ul>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-tag">ReactJS</span>
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">NodeJS</span>
+                    <span class="tech-tag">AWS</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="job-header">
+                    <div>
+                        <div class="company-name">Acefinity Pvt. Ltd</div>
+                        <div class="job-title">Senior Developer</div>
+                        <div class="job-subtitle">Delhi</div>
+                    </div>
+                    <span class="job-duration">Jul 2017 - Feb 2018</span>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Managed a team of developers ensuring delivery of high-quality software solutions</li>
+                        <li>Facilitated regular team meetings to discuss progress and strategize on upcoming tasks</li>
+                        <li>Implemented agile methodologies that improved team collaboration and project delivery</li>
+                    </ul>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-tag">ReactJS</span>
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">AWS</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="job-header">
+                    <div>
+                        <div class="company-name">Original One</div>
+                        <div class="job-title">Web Developer</div>
+                        <div class="job-subtitle">Delhi</div>
+                    </div>
+                    <span class="job-duration">Jul 2016 - Jul 2017</span>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Developed new websites and performed maintenance work with senior management</li>
+                        <li>Engaged in user testing and feedback sessions to enhance functionality</li>
+                        <li>Aligned technical solutions with business objectives ensuring strategic goals were met</li>
+                    </ul>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-tag">ReactJS</span>
+                    <span class="tech-tag">NodeJS</span>
+                    <span class="tech-tag">PHP</span>
+                    <span class="tech-tag">SQL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="fade-in-section">
+            <h2 class="section-title">Achievements</h2>
+            <ul class="achievement-list">
+                <li>Successfully improved application load times through performance optimization techniques</li>
+                <li>Reduced cost for multiple large scale applications on cloud infrastructure</li>
+                <li>Architected many applications from scratch and led transitions from monolith to microservices</li>
+                <li>Played a pivotal role in successful launch of major web application with positive user feedback</li>
+                <li>Enhanced team productivity through agile methodologies, reducing project delivery timelines</li>
+                <li>Conducted over 500 technical interviews contributing to engineering team growth</li>
+                <li>Recognized for outstanding contributions with management accolades for leadership and technical expertise</li>
+            </ul>
+        </section>
+
+        <!-- Education & Certification -->
+        <section class="fade-in-section">
+            <h2 class="section-title">Education & Certifications</h2>
+            <div class="edu-card">
+                <div class="edu-title">📚 Executive Post Graduate Program in Cloud Computing</div>
+                <div class="edu-subtitle">IIT Roorkee - Currently Pursuing</div>
+            </div>
+            <div class="edu-card">
+                <div class="edu-title">🎓 Bachelor of Engineering in Computing</div>
+                <div class="edu-subtitle">Staffordshire University - 2016</div>
+            </div>
+            <div class="edu-card">
+                <div class="edu-title">☁️ NIT Cloud Computing (Azure)</div>
+                <div class="edu-subtitle">2015</div>
+            </div>
+            <div class="edu-card">
+                <div class="edu-title">☁️ IBM Bluemix Cloud Computing</div>
+                <div class="edu-subtitle">2016</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in sections
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth animation for section titles
+        const sectionTitles = document.querySelectorAll('.section-title');
+        sectionTitles.forEach((title, index) => {
+            title.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Add staggered animation to cards
+        const cards = document.querySelectorAll('.card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.05}s`;
+        });
+
+        // Mouse follow effect on header
+        const header = document.querySelector('header');
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.floating-shape');
+            const moveX = e.clientX / window.innerWidth - 0.5;
+            const moveY = e.clientY / window.innerHeight - 0.5;
+
+            shapes.forEach((shape, index) => {
+                const offset = (index + 1) * 20;
+                shape.style.transform = `translateX(calc(-50% + ${moveX * offset}px)) translateY(${moveY * offset}px)`;
+            });
+        });
+
+        // Cursor tracking on cards
+        const allCards = document.querySelectorAll('.card, .skill-category, .edu-card');
+        allCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>
